@@ -14,6 +14,40 @@ layout: default
 .header-container {
     margin-top: 0; /* override the theme's -37px so the hero no longer covers the banner */
 }
+.model-openlisem {
+    background-color: #02A9F4; /* arrow blue of the openLISEM logo */
+    color: #000;
+    padding: 0 6px;
+    border-radius: 4px;
+}
+.model-lisem {
+    background-color: #C00000; /* red of the dots in the LISEM logo */
+    color: #fff;
+    padding: 0 6px;
+    border-radius: 4px;
+}
+.model-panels-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+}
+.model-panel-col {
+    flex: 1 1 320px; /* side by side when space allows, stacked on narrow screens */
+    display: flex;
+}
+.model-panel {
+    flex: 1; /* fill the column so both panels get equal width and height */
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    padding: 15px 20px;
+}
+.model-panel-openlisem { border-color: #02A9F4; }
+.model-panel-lisem { border-color: #C00000; }
+.model-panel h3 { margin-top: 0; }
+.model-panel .panel-button { margin-top: auto; } /* keep the button at the panel bottom */
 </style>
 <div class="test-banner">
     <strong>This is a test version - currently under development (december 2026)</strong>
@@ -21,32 +55,24 @@ layout: default
 
 <div class="header-container jumbotron">
     <div class="container">
-        <h1>OpenLISEM</h1>
-        <p>The open-source physically-based model for hydrology, soil erosion and flooding.</p>
+        <h1>OpenLISEM:</h1>
+        <h1>open LImburg Soil Erosion Model</h1>
         <p>
-            <a class="btn btn-primary btn-lg" href="{{ "/docs/downloads/" | relative_url }}" role="button">Download</a>
+          <!--  <a class="btn btn-primary btn-lg" href="{{ "/docs/downloads/" | relative_url }}" role="button">Download</a>
             <a class="btn btn-default btn-lg" href="{{ "/docs/" | relative_url }}" role="button">Documentation</a>
+       -->
         </p>
     </div>
 </div>
 
 <div class="container">
     <div class="row">
-        <div class="col-md-6">
-            <h2 class="header-light regular-pad">What is OpenLISEM?</h2>
+        <div class="col-md-10">
               <p class="lead">
 			  OpenLISEM is a free and open-source, physically-based model that simulates hydrology, soil erosion and
-			  flooding at the catchment scale. In development since 1993, it has a long history of scientific application
+			  flooding from field to catchment scale. In development since 1993, it has a long history of scientific application
 			  and features a rich interface where you can specify input maps, processes and output.
-			  Have a look at the documentation for more information on how to use and install OpenLISEM.
 			  </p>
-              <p class="lead">
-			  Looking for the LISEM / LISEM Hazard geo-spatial modelling software instead?
-			  See the <a href="{{ "/lisem/" | relative_url }}">LISEM docs</a>.
-			  </p>
-        </div>
-        <div class="col-md-6 text-center">
-            <img src="{{ "/assets/img/openLisem.png" | relative_url }}" alt="OpenLISEM" class="img-responsive">
         </div>
     </div>
     <hr>
@@ -70,6 +96,46 @@ layout: default
             <h3 class="text-center">Open source</h3>
             <p>
 			Published under the GNU GPLv3 licence, with active development on GitHub.</p>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-10">
+              <p class="lead">
+			  In the past the original LImburg Soil Erosion Model has branched into two versions. 
+              This website mainly documents OpenLISEM. 
+              Below a comparison between the characteristics of both models:
+			  </p>
+              <div class="model-panels-row">
+                <div class="model-panel-col">
+                  <div class="model-panel model-panel-openlisem">
+                    <h3><span class="model-openlisem">OpenLISEM</span></h3>
+                    <p>The main model for field to catchment scale simulations of rainfall, runoff, erosion and flooding processes.</p>
+                    <ul>
+                      <li>Simulation of hydrology, runoff, erosion and flooding</li>
+                      <li>Both event-based and continuous simulations</li>
+                      <li>Rich user interface for input, simulated processes and output</li>
+                      <li>Well grounded in <a href="{{ "/docs/publications/" | relative_url }}">scientific research</a></li>
+                      <li>Actively maintained and further developed</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="model-panel-col">
+                  <div class="model-panel model-panel-lisem">
+                    <h3><span class="model-lisem">LISEM</span></h3>
+                    <p>Lisem Integrated Spatial Earth Modeller — aiming at the simulation of hydro-meteorological surface hazards.</p>
+                    <ul>
+                      <li>Broad geo-spatial simulation &amp; analysis</li>
+                      <li>Focus on natural hazards including floods, tsunami, landslides, debris flows &amp; earthquakes</li>
+                      <li>Simple user interface</li>
+                      <li>Main instructions through scripting language with easy to use functions</li>
+                    </ul>
+                    <p class="panel-button">
+                      <a class="btn btn-default" href="{{ "/lisem/" | relative_url }}" role="button">More about LISEM</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
         </div>
     </div>
 </div>
