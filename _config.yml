@@ -1,12 +1,12 @@
 # Site settings
 title: OpenLISEM
-tagline: OpenLISEM website, the open-source physically-based model for hydrology, erosion and flooding. Documentation, downloads and publications.
+tagline: OpenLISEM, an opensource erosion, runoff and flood model.
 email: b.vandenbout@utwente.nl
 description: >
-  OpenLISEM website, the open-source physically-based model for hydrology, erosion and flooding. Documentation, downloads and publications.
+  OpenLISEM website, an opensource erosion, runoff and flood model. Documentation, downloads and publications.
 lang: en-US
 
-logo: https://lisemmodel.com/assets/img/LISEM.png
+logo: /assets/img/openLISEM.png
 baseurl: "" # the subpath of your site, e.g. /blog/
 url:  "" #"https://lisemmodel.com/" # the base hostname & protocol for your site
 git_address: https://github.com/vjetten/openlisem
