@@ -14,17 +14,13 @@ layout: default
 .header-container {
     margin-top: 0; /* override the theme's -37px so the hero no longer covers the banner */
 }
-.model-openlisem {
-    background-color: #02A9F4; /* arrow blue of the openLISEM logo */
-    color: #000;
-    padding: 0 6px;
-    border-radius: 4px;
-}
-.model-lisem {
-    background-color: #C00000; /* red of the dots in the LISEM logo */
-    color: #fff;
-    padding: 0 6px;
-    border-radius: 4px;
+.model-openlisem { color: #000; }
+.model-lisem { color: #C00000; } /* LISEM red, from the dots in the LISEM logo */
+.model-icon {
+    height: 30px;
+    width: auto;
+    margin-right: 8px;
+    vertical-align: middle;
 }
 .model-panels-row {
     display: flex;
@@ -134,7 +130,7 @@ layout: default
               <div class="model-panels-row">
                 <div class="model-panel-col">
                   <div class="model-panel model-panel-openlisem">
-                    <h3><span class="model-openlisem">OpenLISEM</span></h3>
+                    <h3><img class="model-icon" src="{{ "/assets/img/openLisem.png" | relative_url }}" alt="" /><span class="model-openlisem">OpenLISEM</span></h3>
                     <p>The main model for field to catchment scale simulations of rainfall, runoff, erosion and flooding processes.</p>
                     <ul>
                       <li>Simulation of hydrology, runoff, erosion and flooding</li>
@@ -147,7 +143,7 @@ layout: default
                 </div>
                 <div class="model-panel-col">
                   <div class="model-panel model-panel-lisem">
-                    <h3><span class="model-lisem">LISEM</span></h3>
+                    <h3><img class="model-icon" src="{{ "/assets/img/LISEM.png" | relative_url }}" alt="" /><span class="model-lisem">LISEM</span></h3>
                     <p>Lisem Integrated Spatial Earth Modeller — aiming at the simulation of hydro-meteorological surface hazards.</p>
                     <ul>
                       <li>Broad geo-spatial simulation &amp; analysis</li>
