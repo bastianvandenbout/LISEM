@@ -48,6 +48,26 @@ layout: default
 .model-panel-lisem { border-color: #C00000; }
 .model-panel h3 { margin-top: 0; }
 .model-panel .panel-button { margin-top: auto; } /* keep the button at the panel bottom */
+.getting-started-links {
+    list-style: none;
+    padding-left: 0;
+    font-size: 18px;
+}
+.getting-started-links li { margin-bottom: 12px; }
+.getting-started-links a {
+    display: block;
+    color: #000;
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 12px;
+    text-decoration: none;
+}
+.getting-started-links a:hover {
+    background-color: #e9e9e9;
+    text-decoration: none;
+}
+.getting-started-links .fa { width: 24px; }
 </style>
 <div class="test-banner">
     <strong>This is a test version - currently under development (december 2026)</strong>
@@ -77,26 +97,31 @@ layout: default
     </div>
     <hr>
     <div class="row">
-        <div class="col-sm-4">
-            <h1 class="text-center"><i class="fa fa-pencil" aria-hidden="true"></i></h1>
-            <h3 class="text-center">Easy to install and use</h3>
-            <p>
-			Windows installers and portable executables are available from the GitHub releases.
-            </p>
+      <div class="col-md-10">
+        <div class="model-panels-row">
+          <div class="model-panel-col">
+            <div class="model-panel model-panel-openlisem">
+              <h3>Download OpenLISEM</h3>
+              <p>Windows installers and portable executables are available from the GitHub releases.</p>
+              <p class="panel-button text-center">
+                <a class="btn btn-primary btn-lg" href="{{ "/docs/downloads/" | relative_url }}" role="button">
+                  <i class="fa fa-download" aria-hidden="true"></i> Download
+                </a>
+              </p>
+            </div>
+          </div>
+          <div class="model-panel-col">
+            <div class="model-panel model-panel-openlisem">
+              <h3>Getting started</h3>
+              <ul class="getting-started-links">
+                <li><a href="{{ "/docs/" | relative_url }}#quick-start/setup-%26-installation/"><i class="fa fa-rocket" aria-hidden="true"></i> Quick start</a></li>
+                <li><a href="{{ "/docs/" | relative_url }}"><i class="fa fa-book" aria-hidden="true"></i> Browse the documentation</a></li>
+                <li><a href="{{ "/docs/publications/" | relative_url }}"><i class="fa fa-file-text" aria-hidden="true"></i> Publications</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="col-sm-4">
-            <h1 class="text-center"><i class="fa fa-cogs" aria-hidden="true"></i></h1>
-            <h3 class="text-center">Verified in real-world application</h3>
-            <p>
-			A large body of scientific work has used this or previous versions of the LISEM software to investigate 
-			physical processes on the earths surface.</p>
-        </div>
-        <div class="col-sm-4">
-            <h1 class="text-center"><i class="fa fa-code-fork" aria-hidden="true"></i></h1>
-            <h3 class="text-center">Open source</h3>
-            <p>
-			Published under the GNU GPLv3 licence, with active development on GitHub.</p>
-        </div>
+      </div>
     </div>
     <hr>
     <div class="row">

@@ -31,7 +31,19 @@ The OpenLISEM documentation is hosted on Read the Docs and embedded below.
     background: #fff;
 }
 </style>
-<iframe class="rtd-embed" src="https://openlisem.readthedocs.io/en/latest/" title="OpenLISEM documentation (Read the Docs)"></iframe>
+<iframe class="rtd-embed" id="rtd-frame" src="https://openlisem.readthedocs.io/en/latest/" title="OpenLISEM documentation (Read the Docs)"></iframe>
+<script>
+// Deep links: /docs/#<page> loads that page in the embedded documentation,
+// e.g. /docs/#quick-start/setup-%26-installation/
+(function () {
+    var page = window.location.hash.substring(1);
+    if (page) {
+        var src = 'https://openlisem.readthedocs.io/en/latest/' + page;
+        if (src.charAt(src.length - 1) !== '/') { src += '/'; }
+        document.getElementById('rtd-frame').src = src;
+    }
+})();
+</script>
 
 <p>
     Looking for the documentation of the LISEM / LISEM Hazard software instead?
