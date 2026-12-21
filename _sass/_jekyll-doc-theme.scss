@@ -4,7 +4,7 @@ html {
     min-height: 100%;
   }
   body {
-    padding-top: $navbar-height + $navbar-margin-bottom;
+    padding-top: $navbar-height + $navbar-margin-bottom + 4px; /* +4px for the nav-group border */
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -34,6 +34,72 @@ html {
   }
   .navbar-container {
     font-size: 16px;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    float: left; /* shrink-to-fit: blue border hugs brand + OpenLISEM tabs */
+    border: 2px solid #02A9F4; /* openLISEM arrow blue */
+    border-radius: 6px;
+    padding: 0 6px;
+    &::before, &::after { content: " "; display: table; }
+    &::after { clear: both; }
+  }
+  .nav-group-lisem {
+    display: flex;
+    align-items: center;
+    float: left;
+    border: 2px solid #C00000; /* LISEM red, from the dots in the LISEM logo */
+    border-radius: 6px;
+    padding: 0 6px;
+    margin-left: 10px; /* gap between the two groups */
+    &::before, &::after { content: " "; display: table; }
+    &::after { clear: both; }
+  }
+  .nav-group-lisem .navbar-nav > li > a {
+    color: #C00000; /* red text reinforces the separation */
+    display: flex;
+    align-items: center;
+    padding-top: 18px; /* 28px icon + 36px padding = same 64px tab height as the other tabs */
+    padding-bottom: 18px;
+  }
+  .nav-lisem-menu { display: none; } /* mobile-only copy of the LISEM tab, inside the hamburger menu */
+  .nav-lisem-icon {
+    height: 28px;
+    width: auto;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  @media (min-width: 768px) {
+    .nav-group #tabs { padding-left: 0; padding-right: 0; }
+    .navbar-container > .navbar-right {
+      /* vertically center the search box in the 68px header (64px navbar + 4px group border) */
+      display: flex;
+      align-items: center;
+      height: 68px;
+    }
+  }
+  @media (max-width: 767px) {
+    .nav-group { float: none; width: 100%; flex-wrap: wrap; }
+    .nav-group .navbar-header { flex: 1 1 auto; }
+    .nav-group .navbar-toggle { margin-left: auto; } /* hamburger pushed to the right of the brand row */
+    .nav-group #tabs { flex-basis: 100%; } /* menu wraps below the brand row */
+    .nav-group-lisem { display: none; } /* on mobile LISEM lives inside the hamburger menu instead */
+    .nav-lisem-menu { display: block; }
+    .navbar-default .nav-lisem-menu > li > a {
+      /* last menu item, visually distinct: red outline button */
+      display: flex;
+      align-items: center;
+      color: #C00000;
+      border: 1px solid #C00000;
+      border-radius: 4px;
+      margin: 4px 15px;
+      padding: 8px 12px;
+    }
+    .navbar-default .nav-lisem-menu > li > a:hover {
+      color: #C00000;
+      background-color: #fbeaea;
+    }
   }
   .page-content {
     flex: 1 0 auto;

@@ -4,7 +4,7 @@ permalink: /lisem/gettingstarted/
 redirect_from: /docs/index.html
 ---
 
-Getting started with LISEM can be done by first downloading the software from the [download page](/LISEM/docs/downloads/).
+Getting started with LISEM can be done by first downloading the software from the [download page](/lisem/downloads/).
 The sofware consist of two windows, the map viewer (left) and the tool window (right).
 
 ![Interface Overview](/assets/img/interface.png)
