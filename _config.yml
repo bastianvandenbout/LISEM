@@ -6,7 +6,7 @@ description: >
   OpenLISEM website, an opensource erosion, runoff and flood model. Documentation, downloads and publications.
 lang: en-US
 
-logo: /assets/img/openLISEM.png
+logo: /assets/img/openLisem.png
 baseurl: "" # the subpath of your site, e.g. /blog/
 url:  "" #"https://lisemmodel.com/" # the base hostname & protocol for your site
 git_address: https://github.com/vjetten/openlisem
@@ -34,6 +34,7 @@ exclude:
   - .idea/
   - .gitignore
   - README.md
+  - TODO.md
   - third_party/
   - scripts/
   - resources/

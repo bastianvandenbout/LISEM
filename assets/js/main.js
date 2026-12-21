@@ -1,22 +1,45 @@
 $(function () {
 
   function initSearchBox() {
-    var pages = new Bloodhound({
-      datumTokenizer: Bloodhound.tokenizers.obj.whitespace('title'),
-      // datumTokenizer: Bloodhound.tokenizers.whitespace,
-      queryTokenizer: Bloodhound.tokenizers.whitespace,
+    var documents = {};
+    var index = null;
 
-      prefetch: baseurl + '/search.json'
+    $.getJSON(baseurl + '/search.json?v=' + searchVersion, function (data) {
+      data.forEach(function (doc, i) {
+        doc.id = i;
+        documents[i] = doc;
+      });
+      index = lunr(function () {
+        this.ref('id');
+        this.field('title', { boost: 10 });
+        this.field('content');
+        data.forEach(function (doc) { this.add(doc); }, this);
+      });
     });
 
     $('#search-box').typeahead({
-      minLength: 0,
+      minLength: 2,
       highlight: true
     }, {
-        name: 'pages',
-        display: 'title',
-        source: pages
-      });
+      name: 'pages',
+      display: 'title',
+      source: function (query, sync) {
+        if (!index) {
+          sync([]);
+          return;
+        }
+        var results = index.query(function (q) {
+          lunr.tokenizer(query).forEach(function (token) {
+            index.pipeline.runString(token.toString()).forEach(function (term) {
+              q.term(term, { wildcard: lunr.Query.wildcard.TRAILING });
+            });
+          });
+        });
+        sync(results.slice(0, 10).map(function (result) {
+          return documents[result.ref];
+        }));
+      }
+    });
 
     $('#search-box').bind('typeahead:select', function (ev, suggestion) {
       window.location.href = suggestion.url;

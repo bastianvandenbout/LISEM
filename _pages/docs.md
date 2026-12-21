@@ -12,6 +12,15 @@ The OpenLISEM documentation is hosted on Read the Docs and embedded below.
     </a>
 </p>
 
+<form action="https://openlisem.readthedocs.io/en/latest/search.html" method="get" target="_blank" class="form-inline" style="margin: 15px 0;">
+    <div class="form-group">
+        <input type="search" name="q" class="form-control" placeholder="Search the OpenLISEM documentation" size="40">
+    </div>
+    <button type="submit" class="btn btn-default">
+        <i class="fa fa-search" aria-hidden="true"></i> Search docs
+    </button>
+</form>
+
 <style>
 .rtd-embed {
     width: 100%;
